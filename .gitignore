@@ -1,0 +1,13 @@
+cat > .gitignore << 'EOF'
+.DS_Store
+.vscode/
+*.log
+*.zip
+*.tar.gz
+*.mp4
+*.mov
+*.avi
+EOF
+git add .gitignore
+git commit -m "Add .gitignore"
+git push

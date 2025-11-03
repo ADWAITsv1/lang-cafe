@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lang-Cafe Connect - Find Language Partners</title>
+  <meta name="description" content="Find language exchange partners at local cafés in real-time. Connect with people learning your language!">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" 
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" 
+        crossorigin="">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+  <!-- Loading screen shown on initial data load -->
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-content">
+      <i class="fas fa-comments" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+      <h2>Lang-Cafe Connect</h2>
+      <div class="loader"></div>
+      <p>Loading café data...</p>
+    </div>
+  </div>
+
+  <!-- Main application container -->
+  <div class="page-container">
+    <!-- Header -->
+    <header class="page-header">
+      <h1>
+        <i class="fas fa-comments"></i>
+        Lang-Cafe Connect
+      </h1>
+      <p>Find language exchange partners at local cafés in real-time</p>
+    </header>
+
+    <!-- Main content area that switches between views -->
+    <main class="main-content">
+
+      <!-- Status View: Shown only when a user is checked in -->
+      <section id="status-view" class="status-view hidden" role="main" aria-live="polite">
+        <div class="status-content">
+          <i class="fas fa-check-circle status-icon" aria-hidden="true"></i>
+          <h2 class="status-title">You're Checked In!</h2>
+          <div class="status-info">
+            <p class="status-text">
+              <strong id="status-nickname">Your Name</strong> is at 
+              <strong id="status-cafe-name">Café Name</strong>
+            </p>
+            <div class="status-details">
+              <div class="status-detail-item">
+                <i class="fas fa-clock"></i>
+                <span>Checked in at <span id="checkin-time">--:--</span></span>
+              </div>
+              <div class="status-detail-item">
+                <i class="fas fa-users"></i>
+                <span><span id="current-count">0</span> people currently here</span>
+              </div>
+            </div>
+          </div>
+          <div class="status-actions">
+            <button id="view-map-btn" class="btn btn-secondary">
+              <i class="fas fa-map-marked-alt"></i> View Map
+            </button>
+            <button id="cancel-checkin-btn" class="btn btn-danger">
+              <i class="fas fa-sign-out-alt"></i> Cancel Check-In
+            </button>
+            <button id="refresh-status-btn" class="btn btn-secondary">
+              <i class="fas fa-sync-alt"></i> Refresh
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Form & Map View: The main view for users who are not checked in -->
+      <section id="form-view" class="form-container">
+        <!-- This button only appears if you are checked in and viewing the map -->
+        <div id="back-to-status-area" class="action-area hidden" style="padding: 1.5rem; border-bottom: 1px solid var(--border);">
+          <button id="back-to-status-btn" class="btn btn-primary">
+            <i class="fas fa-arrow-left"></i> Back to My Check-In
+          </button>
+        </div>
+
+        <!-- Section 1: User Details -->
+        <div class="form-section">
+          <h2 class="section-title">Enter Your Details</h2>
+          <div class="form-grid">
+            <div class="input-wrapper">
+              <input type="text" id="nickname" placeholder="Your nickname (e.g., Alex, 田中)" maxlength="50" required aria-label="Your nickname">
+              <i class="fas fa-user input-icon"></i>
+            </div>
+            <div class="input-wrapper">
+              <input type="text" id="speaks" placeholder="Languages you speak (e.g., English, Japanese)" maxlength="200" required aria-label="Languages you speak">
+              <i class="fas fa-comments input-icon"></i>
+            </div>
+            <div class="input-wrapper">
+              <input type="text" id="learns" placeholder="Languages you want to learn" maxlength="200" required aria-label="Languages you want to learn">
+              <i class="fas fa-graduation-cap input-icon"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 2: Map and Cafe Selection -->
+        <div class="form-section">
+          <h2 class="section-title">Choose a Café on the Map</h2>
+          <div id="map" role="application" aria-label="Interactive map of cafés"></div>
+          <div class="map-legend">
+            <h4>Map Legend</h4>
+            <div class="legend-item"><div class="legend-marker marker-empty"></div><span>No one here</span></div>
+            <div class="legend-item"><div class="legend-marker marker-quiet"></div><span>Quiet (1-2)</span></div>
+            <div class="legend-item"><div class="legend-marker marker-moderate"></div><span>Moderate (3-5)</span></div>
+            <div class="legend-item"><div class="legend-marker marker-busy"></div><span>Busy (6+)</span></div>
+            <div class="legend-item"><div class="legend-marker marker-selected"></div><span>Selected</span></div>
+            <div class="legend-item"><div class="legend-marker marker-user"></div><span>You are here</span></div>
+          </div>
+          <div id="map-prompt" class="map-prompt">Click a marker to select a café</div>
+        </div>
+
+        <!-- Action Area for Check-in Button -->
+        <div class="action-area">
+          <button id="checkin-btn" class="btn btn-primary" disabled>
+            <i class="fas fa-map-marker-alt"></i>
+            Confirm Check-In
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="page-footer">
+      <p>&copy; 2025 Lang-Cafe Connect</p>
+    </footer>
+  </div>
+
+  <!-- Area for dynamic success/error messages -->
+  <div id="message-area" class="message-area" role="alert" aria-live="assertive"></div>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
+```

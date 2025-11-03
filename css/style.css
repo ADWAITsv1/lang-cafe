@@ -1,0 +1,463 @@
+/* Enhanced CSS with modern design and animations */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --primary: #6366f1;
+  --primary-dark: #4f46e5;
+  --primary-light: #a5b4fc;
+  --secondary: #f1f5f9;
+  --success: #10b981;
+  --success-light: #d1fae5;
+  --warning: #f59e0b;
+  --warning-light: #fef3c7;
+  --danger: #ef4444;
+  --danger-light: #fee2e2;
+  --info: #3b82f6;
+  --info-light: #dbeafe;
+  --text: #1e293b;
+  --text-muted: #64748b;
+  --text-light: #94a3b8;
+  --border: #e2e8f0;
+  --border-light: #f1f5f9;
+  --bg: #ffffff;
+  --bg-light: #f8fafc;
+  --bg-dark: #0f172a;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  --radius: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-20px); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Page container */
+.page-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.page-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  color: white;
+  animation: fadeIn 0.8s ease-out;
+}
+
+.page-header h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+.page-header p {
+  font-size: 1.2rem;
+  opacity: 0.9;
+  font-weight: 300;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* Main content card */
+.main-content {
+  background: var(--bg);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+  overflow: hidden;
+  flex: 1;
+  animation: fadeIn 0.8s ease-out 0.2s both;
+}
+
+/* Status view */
+.status-view {
+  color: white;
+  padding: 3rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--success), #059669);
+}
+
+.status-view .status-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.status-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.status-text {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  opacity: 0.95;
+}
+
+.status-details {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background: rgba(0,0,0,0.1);
+    border-radius: var(--radius);
+}
+
+.status-detail-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.status-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+}
+
+/* Form sections */
+.form-section {
+  padding: 2rem;
+  border-bottom: 1px solid var(--border-light);
+}
+.form-section:last-child {
+  border-bottom: none;
+}
+
+.section-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  color: var(--text);
+}
+
+/* Form grid */
+.form-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.input-wrapper {
+  position: relative;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 1rem 1rem 1rem 3rem;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 1rem;
+  background: var(--bg-light);
+  transition: var(--transition);
+}
+
+input[type="text"]:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+.input-icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  transition: var(--transition);
+}
+
+input[type="text"]:focus + .input-icon {
+  color: var(--primary);
+}
+
+/* Map container */
+#map {
+  height: 500px;
+  width: 100%;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--bg-light);
+  z-index: 1;
+}
+
+.map-prompt {
+  text-align: center;
+  color: var(--text-muted);
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  padding: 0.75rem 1rem;
+  background: var(--bg-light);
+  border-radius: var(--radius);
+}
+
+/* Buttons */
+.btn {
+  padding: 0.8rem 1.5rem;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: white;
+}
+.btn-danger:hover:not(:disabled) {
+  background: #dc2626;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.btn-secondary {
+    background: rgba(255,255,255,0.2);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.3);
+}
+.btn-secondary:hover:not(:disabled) {
+    background: rgba(255,255,255,0.3);
+}
+
+.btn:disabled {
+  background: var(--text-light);
+  color: var(--text-muted);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Action area */
+.action-area {
+  text-align: center;
+  padding: 2rem;
+  background: var(--bg-light);
+  border-top: 1px solid var(--border);
+}
+
+/* Message system */
+.message-area {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 10001;
+  width: 350px;
+}
+
+.message {
+  padding: 1rem 1.5rem;
+  border-radius: var(--radius);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  box-shadow: var(--shadow-lg);
+  animation: fadeIn 0.4s ease-out;
+  border-left: 4px solid;
+  background: white;
+  opacity: 1;
+  transition: opacity 0.5s ease;
+}
+
+.message.success { color: #065f46; border-left-color: var(--success); }
+.message.error { color: #991b1b; border-left-color: var(--danger); }
+.message.info { color: #1e40af; border-left-color: var(--info); }
+
+.message-close {
+  background: none; border: none; color: currentColor;
+  cursor: pointer; margin-left: auto; font-size: 1.2rem;
+  font-weight: bold;
+}
+
+/* Loading states */
+.loading-screen {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 10000; color: white;
+  backdrop-filter: blur(4px);
+}
+.loading-content { text-align: center; }
+.loader {
+  width: 32px; height: 32px;
+  border: 3px solid rgba(255,255,255,0.3);
+  border-top: 3px solid white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 1rem auto;
+}
+
+/* --- UPDATED MAP MARKER STYLES --- */
+/* This section replaces all previous marker styles for a consistent, attractive look. */
+
+.marker-pin {
+  width: 30px;
+  height: 30px;
+  border-radius: 50% 50% 50% 0;
+  position: absolute;
+  transform: rotate(-45deg);
+  border: 2px solid white;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.25), 0 0 1px rgba(0,0,0,0.3);
+  transition: all 0.2s ease-in-out;
+  cursor: pointer;
+}
+
+.marker-pin i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(45deg); /* Counter-rotate the icon */
+  color: white;
+  font-size: 14px;
+}
+
+.custom-div-icon {
+  transition: transform 0.2s ease-out;
+}
+
+.custom-div-icon:hover {
+  transform: scale(1.1);
+  z-index: 1000 !important; /* Ensure hovered marker is on top */
+}
+
+/* Marker color variants */
+.marker-empty .marker-pin    { background-color: var(--text-muted); }
+.marker-quiet .marker-pin    { background-color: var(--info); }
+.marker-moderate .marker-pin { background-color: var(--success); }
+.marker-busy .marker-pin     { background-color: var(--warning); }
+.marker-selected .marker-pin { background-color: var(--primary); transform: rotate(-45deg) scale(1.15); }
+.marker-user .marker-pin     { background-color: var(--primary-dark); }
+
+
+/* --- MAP LEGEND --- */
+.map-legend {
+    padding: 0.5rem 1rem;
+    margin-top: 1rem;
+    background: var(--bg-light);
+    border-radius: var(--radius);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+}
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+}
+.legend-marker {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,0,0,0.1);
+}
+.legend-marker.marker-empty { background-color: var(--text-muted); }
+.legend-marker.marker-quiet { background-color: var(--info); }
+.legend-marker.marker-moderate { background-color: var(--success); }
+.legend-marker.marker-busy { background-color: var(--warning); }
+.legend-marker.marker-selected { background-color: var(--primary); }
+.legend-marker.marker-user { background-color: var(--primary-dark); }
+
+
+/* --- POPUP STYLING --- */
+.leaflet-popup-content-wrapper {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+}
+.leaflet-popup-content {
+  margin: 1rem;
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Utility classes */
+.hidden {
+  display: none !important;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .page-container {
+    padding: 1rem;
+  }
+  .form-section {
+    padding: 1.5rem;
+  }
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  #map {
+    height: 400px;
+  }
+  .message-area {
+    left: 1rem;
+    right: 1rem;
+    width: auto;
+  }
+  .status-actions {
+      flex-direction: column;
+  }
+}
